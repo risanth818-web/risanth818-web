@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Lock Screen -->
+<div id="lockScreen">
+  <h1 class="danger-text">🚨 DANGER SURPRISE 🚨</h1>
+  <p class="sub-text">Countdown to the Big Day ⏳</p>
+  <div id="countdown">Loading...</div>
+</div>
+
+<!-- Main Page (hidden first) -->
+<div id="mainPage" style="display:none;">
+  <!-- unga wishes + gifts + music full code inge varum -->
+</div>
+
+<style>
+  /* Fullscreen lock */
+  #lockScreen {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: black;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    z-index: 9999;
+  }
+
+  /* Flashing Danger Text */
+  .danger-text {
+    color: red;
+    font-size: 4em;
+    font-weight: bold;
+    text-shadow: 0 0 20px red, 0 0 40px crimson;
+    animation: flash 1s infinite alternate;
+  }
+
+  @keyframes flash {
+    from { opacity: 1; }
+    to { opacity: 0.5; }
+  }
+
+  .sub-text {
+    font-size: 1.5em;
+    color: #ffcccc;
+    margin-bottom: 20px;
+  }
+
+  /* Countdown Style */
+  #countdown {
+    font-size: 3em;
+    font-family: 'Courier New', monospace;
+    color: #00ffcc;
+    text-shadow: 0 0 10px #00ffcc, 0 0 20px cyan;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px 40px;
+    border-radius: 15px;
+  }
+</style>
+
+<script>
+  // Target date: Oct 29, 2025 00:00
+  const targetDate = new Date("Oct 29, 2025 00:00:00").getTime();
+
+  const timer = setInterval(() => {
+    const now = new Date().getTime();
+    const distance = targetDate - now;
+
+    if (distance <= 0) {
+      clearInterval(timer);
+      document.getElementById("lockScreen").style.display = "none";
+      document.getElementById("mainPage").style.display = "block";
+    } else {
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById("countdown").innerHTML =
+        days + "d " + hours + "h " + minutes + "m " + seconds + "s";
+    }
+  }, 1000);
+</script>
+
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kuvakuva Day</title>
+  <style>
+    :root { --accent: #ff4fb0; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, sans-serif;
+      background: linear-gradient(135deg, #1e1e2f, #ffdde1, #ee9ca7);
+      background-size: 400% 400%;
+      animation: gradientMove 20s ease infinite;
+      color: #fff;
+      text-align: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    header {
+      padding: 18px 12px;
+      font-size: clamp(20px, 3.5vw, 30px);
+      font-weight: bold;
+      background: rgba(0,0,0,0.3);
+      backdrop-filter: blur(6px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+      text-shadow: 0 0 10px #ff4fb0, 0 0 20px #ff87d2;
+    }
+    .overlay {
+      background: rgba(0,0,0,0.8);
+      position: fixed; inset: 0;
+      display: grid; place-items: center;
+      padding: 20px; z-index: 20;
+      animation: fadeIn 2s ease forwards;
+    }
+    @keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+    .card {
+      background: rgba(0,0,0,0.55);
+      backdrop-filter: blur(8px);
+      padding: 22px 20px;
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 18px;
+      max-width: 520px; width: min(92%, 520px);
+      box-shadow: 0 20px 60px rgba(0,0,0,.5);
+      text-shadow: 0 0 12px #ff87d2, 0 0 22px #ff4fb0;
+      animation: popup 1.5s ease forwards;
+    }
+    @keyframes popup {
+      from { transform: scale(0.5); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    h1,h2 { margin: .2em 0; }
+    button {
+      background: linear-gradient(180deg, #ff87d2, var(--accent));
+      color: white; padding: 12px 18px;
+      border: none; border-radius: 12px;
+      cursor: pointer; font-size: 1rem;
+      font-weight: 700; margin-top: 16px;
+      box-shadow: 0 8px 20px rgba(0,0,0,.35);
+      transition: 0.2s;
+    }
+    button:hover { transform: translateY(-2px) scale(1.05); }
+    .hidden { display: none !important; }
+    .container { padding: 60px 16px 40px; }
+
+    /* Typing effect */
+    .paragraph {
+      max-width: 760px; margin: 40px auto 10px;
+      font-size: clamp(16px, 2.2vw, 20px);
+      line-height: 1.7;
+      background: rgba(255, 105, 180, 0.35);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 18px; padding: 24px;
+      color: #fff;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+      text-align: left;
+      white-space: pre-line;
+      overflow: hidden;
+    }
+    .typing { border-right: 2px solid #fff; animation: blink 1s step-end infinite; }
+    @keyframes blink { 50% { border-color: transparent; } }
+
+    .gifts {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(160px,1fr));
+      gap: 18px; margin: 30px auto; max-width: 900px;
+    }
+    .gift-box {
+      height: 160px; background: rgba(255,255,255,.15);
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 16px; display: grid;
+      place-items: center; font-size: 44px;
+      cursor: pointer; transition: transform .3s ease;
+      box-shadow: 0 10px 30px rgba(0,0,0,.35);
+      position: relative;
+    }
+    .gift-box:hover { transform: translateY(-4px) scale(1.05) rotate(5deg); }
+    .gift-content {
+      display: none; margin-top: 10px;
+      background: rgba(0,0,0,.55);
+      border-radius: 12px; padding: 12px 14px;
+      text-align: left; font-size: 15px;
+      animation: bounceIn 0.6s ease;
+    }
+    @keyframes bounceIn {
+      0% { transform: scale(0.6); opacity: 0; }
+      60% { transform: scale(1.1); opacity: 1; }
+      100% { transform: scale(1); }
+    }
+    .gift.open .gift-content { display: block; }
+    .gift.open .gift-box { animation: shine 1.5s infinite alternate; }
+    @keyframes shine {
+      from { text-shadow: 0 0 10px #fff; }
+      to { text-shadow: 0 0 25px #ff87d2, 0 0 40px #ff4fb0; }
+    }
+    footer { opacity: .8; font-size: 12px; margin-top: 30px; }
+
+    /* Floating emojis + balloons + confetti */
+    .float {
+      position: fixed;
+      animation: floatUp 14s linear infinite;
+      opacity: 0.85;
+      pointer-events: none;
+      z-index: 1;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) rotate(0deg) scale(0.8); opacity: 0; }
+      20% { opacity: 1; }
+      100% { transform: translateY(-10vh) rotate(360deg) scale(1.2); opacity: 0; }
+    }
+
+    /* Fireworks canvas */
+    #fireworks {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 50;
+    }
+  </style>
+</head>
+<body>
+
+  <header>🎉🥳 Happy Kuvakuva Day Mameyyy 💖🤝✨</header>
+
+  <!-- First Wish Popup -->
+  <div class="overlay" id="wishScreen">
+    <div class="card">
+      <h2>Happy Birthday My Bestooo 🎂💝</h2>
+      <p>always be happy mameyyy chill your day ,hope new goods words will reach your hear this year😍✨</p>
+      <button id="thanksBtn">Thanks 🙏</button>
+    </div>
+  </div>
+
+  <!-- Main -->
+  <main class="container hidden" id="mainContent">
+    <section class="paragraph" id="typedParagraph"></section>
+
+    <section>
+      <h3>Choose Your Gift 🎁</h3>
+      <div class="gifts">
+        <div class="gift">
+          <div class="gift-box">🎁</div>
+          <div class="gift-content"><strong>Purse 👜</strong><br/>Cute purse for you ✨.</div>
+        </div>
+        <div class="gift">
+          <div class="gift-box">🎁</div>
+          <div class="gift-content"><strong>Cake 🎂</strong><br/>Chocolate overload, first bite unakkudhaan 😋.</div>
+        </div>
+        <div class="gift">
+          <div class="gift-box">🎁</div>
+          <div class="gift-content"><strong>Surprise ✨</strong><br/>Secret da… open panna thaan theriyum 😉.</div>
+        </div>
+      </div>
+      <footer>Unnoda friendship is the best gift I ever got ,made with lots of ❤️</footer>
+    </section>
+  </main>
+
+  <!-- Fireworks -->
+  <canvas id="fireworks"></canvas>
+
+<script>
+  // Thanks button → show main page + typing start
+  document.getElementById("thanksBtn").addEventListener("click", () => {
+    document.getElementById("wishScreen").classList.add("hidden");
+    document.getElementById("mainContent").classList.remove("hidden");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    typeParagraph();
+  });
+
+  // Gift box open
+  document.querySelectorAll(".gift").forEach(g => {
+    g.addEventListener("click", () => {
+      g.classList.toggle("open");
+      let box = g.querySelector(".gift-box");
+      if (g.classList.contains("open")) {
+        if (g.querySelector(".gift-content").innerText.includes("Purse")) box.innerText = "👜";
+        if (g.querySelector(".gift-content").innerText.includes("Cake")) box.innerText = "🎂";
+        if (g.querySelector(".gift-content").innerText.includes("Surprise")) box.innerText = "✨";
+      } else {
+        box.innerText = "🎁";
+      }
+    });
+  });
+
+  // Typing effect
+  const text = `Dei my bestooo 💕, nee en life la varathuku naan romba kuduthu vachirukanum 😍.
+Yaar koodaium share panna mudiyadha feelings ah naa un kooda dhaan share panren 🫂.
+Un smile paatha odane full day energy boost ⚡. Sometimes nee sema mokka poduva apo apo slighty tha atha kadhula irundhu ratham varum 🤣,
+but without you life la gap vilundha matheri feel aagum 😌. Always support pannuva nee dhaan bestuuu 🔥.
+Endha situation la irundhalum naan un kooda irupen 🤝💖. Love u loads 🥳✨ always you get your valuable love form me di loosu cutiee yennada paragraph ivalo kutty ah mudichitanu nenaikadha perusa seiya try paniruka on progress una romba better ah feel panna vaipen nu nambura thanks for beeing with me at my ups and downs.`;
+
+  let i = 0;
+  function typeParagraph() {
+    const para = document.getElementById("typedParagraph");
+    if (i < text.length) {
+      para.innerHTML = text.substring(0, i+1) + '<span class="typing"></span>';
+      i++;
+      setTimeout(typeParagraph, 50);
+    } else {
+      para.innerHTML = text; // remove cursor
+    }
+  }
+
+  // Floating emojis + balloons + confetti
+  const floats = ["💖","✨","🎂","🎁","🤝","😍","🎈","🎊","🎉"];
+  function createFloat() {
+    const elem = document.createElement("div");
+    elem.className = "float";
+    elem.innerText = floats[Math.floor(Math.random()*floats.length)];
+    elem.style.left = Math.random() * 100 + "vw";
+    elem.style.animationDuration = (10 + Math.random()*8) + "s";
+    elem.style.fontSize = (24 + Math.random()*40) + "px";
+    document.body.appendChild(elem);
+    setTimeout(() => elem.remove(), 16000);
+  }
+  setInterval(createFloat, 800);
+
+  // Optional: background music autoplay
+  const audio = new Audio("https://www.bensound.com/bensound-music/bensound-buddy.mp3");
+  audio.loop = true;
+  audio.volume = 0.5;
+  audio.play().catch(()=>{}); // will play after user interaction
+
+  // Fireworks effect
+  const canvas = document.getElementById("fireworks");
+  const ctx = canvas.getContext("2d");
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  function Firework(x, y, colors) {
+    this.x = x;
+    this.y = y;
+    this.particles = [];
+    for (let i = 0; i < 60; i++) {
+      this.particles.push({
+        x: x,
+        y: y,
+        angle: Math.random() * 2 * Math.PI,
+        speed: Math.random() * 5 + 2,
+        radius: 2,
+        alpha: 1,
+        color: colors[Math.floor(Math.random()*colors.length)]
+      });
+    }
+  }
+  Firework.prototype.update = function() {
+    this.particles.forEach(p => {
+      p.x += Math.cos(p.angle) * p.speed;
+      p.y += Math.sin(p.angle) * p.speed;
+      p.alpha -= 0.02;
+    });
+  };
+  Firework.prototype.draw = function() {
+    this.particles.forEach(p => {
+      if (p.alpha > 0) {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, 2 * Math.PI);
+        ctx.fillStyle = `rgba(${p.color},${p.alpha})`;
+        ctx.fill();
+      }
+    });
+  };
+
+  let fireworks = [];
+  function animateFireworks() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    fireworks.forEach((f, i) => {
+      f.update();
+      f.draw();
+      if (f.particles.every(p => p.alpha <= 0)) fireworks.splice(i,1);
+    });
+    requestAnimationFrame(animateFireworks);
+  }
+  animateFireworks();
+
+  // Surprise gift → trigger fireworks
+  document.querySelectorAll(".gift").forEach(g => {
+    g.addEventListener("click", () => {
+      if (g.querySelector(".gift-content").innerText.includes("Surprise") && g.classList.contains("open")) {
+        for (let i=0;i<5;i++) {
+          fireworks.push(new Firework(window.innerWidth/2, window.innerHeight/2, [
+            "255,99,71","255,215,0","173,216,230","255,105,180","144,238,144"
+          ]));
+        }
+      }
+    });
+  });
+</script>
+<audio id="bg-music" loop>
+  <source src="melody.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  // Thanks button ku id kuduthuru (example: thanksBtn)
+  document.getElementById("thanksBtn").addEventListener("click", () => {
+    let music = document.getElementById("bg-music");
+    music.play();   // Start background song
+  });
+</script>
+</body>
+</html>
